@@ -1,0 +1,37 @@
+
+      |
+  |   |   |
+| | | | | | |
+
+
+
+class Solution {
+public:
+    int trap(vector<int>& height) {
+        int lm = 0, rm=0, l=0, r = height.size()-1;
+        int ans = 0;
+        while(l<r){
+
+            if(height[l]<=height[r]){
+                if(lm<=height[l]) {
+                    lm = height[l];
+                }else{
+                    ans = ans + lm-height[l];
+                }
+                l++;
+            }else{
+                if(rm<=height[r]){
+                    rm = height[r];
+                }else{
+                    ans = ans + rm-height[r];
+                }
+                r--;
+            }
+            
+            }
+
+        return ans;
+    }
+};
+
+
